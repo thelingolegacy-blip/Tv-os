@@ -103,9 +103,19 @@
         }
       }));
       document.addEventListener('keydown', (event) => {
-        const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Escape','Backspace'];
-        if (!keys.includes(event.key)) return;
-        if (event.key === 'Escape' || event.key === 'Backspace') {
+        const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Escape','Backspace','BrowserBack','GoBack','Back'];
+        const isBack = ['Escape','Backspace','BrowserBack','GoBack','Back'].includes(event.key) || event.keyCode === 461;
+        if (!keys.includes(event.key) && !isBack) return;
+        if (event.key.startsWith('Arrow')) {
+          const current = tiles.indexOf(document.activeElement);
+          const index = current < 0 ? 0 : current;
+          const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowDown' ? 4 : -4;
+          const next = index + offset;
+          if (next >= 0 && next < tiles.length) tiles[next].focus();
+          event.preventDefault();
+          return;
+        }
+        if (isBack) {
           if (notice.getAttribute('aria-hidden') === 'false') {
             notice.setAttribute('aria-hidden', 'true');
             event.preventDefault();
