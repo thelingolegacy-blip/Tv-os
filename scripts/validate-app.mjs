@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 const info = JSON.parse(readFileSync(new URL('../appinfo.json', import.meta.url), 'utf8'));
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const packager = readFileSync(new URL('./package-webos.mjs', import.meta.url), 'utf8');
+const downloadPage = readFileSync(new URL('../package-download.html', import.meta.url), 'utf8');
 const checks = [
   ['reverse-DNS app identifier', info.id === 'com.thelingolegacy.app.tv'],
   ['web app type', info.type === 'web'],
@@ -22,6 +23,7 @@ const checks = [
   ['all destination links stay on canonical website', (html.match(/data-url="https:\/\/thelingolegacy\.com\//g) ?? []).length === 7],
   ['no prohibited star brand marks', !html.includes('★') && !html.includes('⭐')],
   ['pinned official webOS CLI packager', packager.includes('@webos-tools/cli@3.2.6') && packager.includes('ares-package') && packager.includes('WEBOS_IPK_SHA256')],
+  ['controlled IPK download page', downloadPage.includes('com.thelingolegacy.app.tv_0.1.0_all.ipk') && downloadPage.includes('Developer preview only') && downloadPage.includes('5c8d8a0d0ed0eacc4618830b4ee2c50529b229b9d40e8394b2620694c5459eb7')],
 ];
 let failed = 0;
 for (const [name, ok] of checks) {
