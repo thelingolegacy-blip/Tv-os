@@ -23,7 +23,7 @@ const checks = [
   ['all destination links stay on canonical website', (html.match(/data-url="https:\/\/thelingolegacy\.com\//g) ?? []).length === 7],
   ['no prohibited star brand marks', !html.includes('★') && !html.includes('⭐')],
   ['pinned official webOS CLI packager', packager.includes('@webos-tools/cli@3.2.6') && packager.includes('ares-package') && packager.includes('WEBOS_IPK_SHA256')],
-  ['controlled IPK download page', downloadPage.includes('com.thelingolegacy.app.tv_0.1.0_all.ipk') && downloadPage.includes('Developer preview only') && downloadPage.includes('5c8d8a0d0ed0eacc4618830b4ee2c50529b229b9d40e8394b2620694c5459eb7')],
+  ['controlled IPK download page', downloadPage.includes('{{PACKAGE_FILENAME}}') && downloadPage.includes('{{PACKAGE_SIZE}}') && downloadPage.includes('{{PACKAGE_SHA256}}') && downloadPage.includes('Developer preview only')],
 ];
 let failed = 0;
 for (const [name, ok] of checks) {
