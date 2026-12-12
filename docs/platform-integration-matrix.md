@@ -10,7 +10,7 @@
 | Web | Next.js App Router + React + TypeScript; OpenNext on Cloudflare Workers | `thelingolegacy-blip/TheLingoLegacy-Web` | Responsive web experience and isolated Worker preview | Existing app; unified front-door PR #75 is draft; production hold remains |
 | iOS | Existing Flutter app in the Core monorepo; native iOS project must be generated and verified | `thelingolegacy-blip/TheLingoLegacy` (`pubspec.yaml`, `lib/`) | Xcode project, unsigned build/archive, then separately approved signing and TestFlight/App Store | Flutter UI source exists; `ios/Runner.xcodeproj/project.pbxproj.stub` is only a placeholder; no real Xcode project, `Info.plist`, IPA or archive verified |
 | Android | Existing Flutter app in the Core monorepo with Kotlin Gradle scaffold | `thelingolegacy-blip/TheLingoLegacy` (`pubspec.yaml`, `lib/`, `android/`) | Debug APK validation, then unsigned/release bundle after signing and Play policy review | Source scaffold present; `minSdk 21`, `compileSdk/targetSdk 36` observed on current main; no APK/AAB or device test verified; PR #614 remains a separate draft recovery candidate |
-| LG webOS TV | TV-first packaged web app; HTML/CSS/JavaScript and webOS TV SDK | `thelingolegacy-blip/Tv-os` | `.ipk` package; simulator and developer-mode device QA; LG Seller Lounge review | v0.1.0 remote-first shell implemented in this branch; not packaged, device-tested or published |
+| LG webOS TV | TV-first packaged web app; HTML/CSS/JavaScript and webOS TV SDK | `thelingolegacy-blip/Tv-os` | `.ipk` package; simulator and developer-mode device QA; LG Seller Lounge review | v0.1.0 IPK built and inspected; non-production browser preview deployed; simulator/device QA and Seller Lounge review pending |
 | LG ThinQ | Separate LG Smart Solution API integration | Backend integration repository/adapter not yet designated | LG-authorized API integration; simulator and partner review | Not implemented; no credentials or device access |
 
 ## Shared application principles
@@ -25,13 +25,13 @@
 
 ## LG webOS TV delivery
 
-The webOS app includes a local LINGO TV + AITV Community Hub preview surface. It displays the four planned channel concepts and creator moderation gates but does not call the candidate Worker. The related Core PR #812 contains a staging-only API/Flutter candidate; its D1 migration is unapplied, Worker is undeployed, identity adapter is unconnected, and media delivery/HLS playback is not implemented. The candidate's `GET /api/tv/next-segment` intentionally returns `playback_url: null` until a separate media-delivery adapter is accepted. Do not represent a channel as live or connect the TV client to the candidate API before staging acceptance.
+The webOS app v0.1.0 includes a local LINGO TV + AITV Community Hub preview surface. It displays the four planned channel concepts and creator moderation gates but does not call the candidate Worker. The related Core PR #812 contains a staging-only API/Flutter candidate; its D1 migration is unapplied, Worker is undeployed, identity adapter is unconnected, and media delivery/HLS playback is not implemented. The candidate's `GET /api/tv/next-segment` intentionally returns `playback_url: null` until a separate media-delivery adapter is accepted. Do not represent a channel as live or connect the TV client to the candidate API before staging acceptance.
 
 **Website route source check (2026-12-12):** all seven outbound paths used by the TV home screen were found as App Router page files on both the website `main` branch and the unified-front-door PR #75 branch: `/worlds/loyalty-lane`, `/worlds/thats-my-lingo`, `/games`, `/lingoreads`, `/media`, `/worlds`, and `/ecosystem`. This is source-path verification only; it does not establish that the live domain currently serves those routes or that PR #75 has been merged.
 
 The shared Flutter application already exists in `thelingolegacy-blip/TheLingoLegacy`; its native iOS project is incomplete and Android scaffold is not yet build-verified. Do not create a second Flutter application or assume PR #613/#614 are accepted; the two drafts overlap and require the documented reconciliation before merge. Firebase remains staging-only/offline-preview until a real, approved staging app configuration and backend acceptance exist.\n\nThe TV shell in this repository is a packaged web app with a directional-remote navigation model. It deliberately does not depend on the production website being available to render its home screen. Destination links are handoffs to the canonical website and require route availability before release.
 
-LG's current webOS documentation requires an `appinfo.json` with app ID, title, type, main page, icon and version. The app ID uses reverse-DNS syntax and cannot be changed after publication. The project therefore uses the proposed unpublished ID `com.thelingolegacy.app.tv`. LG's Access Control Group (ACG) transition requires a `requiredACG` field; the app declares an empty array because this prototype does not call Luna APIs. Re-check current SDK and Seller Lounge requirements before packaging/submission.
+LG's current webOS documentation requires an `appinfo.json` with app ID, title, type, main page, icon and version. The app ID uses reverse-DNS syntax and cannot be changed after publication. The project therefore uses the proposed unpublished ID `com.thelingolegacy.app.tv`. LG's Access Control Group (ACG) transition requires a `requiredACG` field; the app declares an empty array because this prototype does not call Luna APIs. Re-check current SDK and Seller Lounge requirements before device acceptance and submission.
 
 ## LG ThinQ boundary
 
@@ -39,8 +39,12 @@ webOS TV is the television application runtime. LG ThinQ is a separate smart-hom
 
 ## Acceptance gates
 
-1. Static validation and metadata checks.
-2. LG webOS SDK packaging using the supported CLI version.
+<badge color="success">Complete</badge> 1. Static validation and metadata checks — 18 source assertions passed; Cloudflare build ran `npm test` and `npm run validate`.
+
+<badge color="success">Complete</badge> 2. LG webOS SDK packaging — official `@webos-tools/cli@3.2.6` generated and inspected `com.thelingolegacy.app.tv_0.1.0_all.ipk` (9,030 bytes; SHA-256 `5c8d8a0d0ed0eacc4618830b4ee2c50529b229b9d40e8394b2620694c5459eb7`).
+
+<badge color="success">Preview deployed</badge> Browser preview: https://bd006cb2.lingo-webos-tv-preview.pages.dev/ (non-production Pages deployment; no custom domain).
+
 3. Simulator test at target resolutions and remote-control input.
 4. Real-device test on supported LG TV models/OS versions.
 5. Security, privacy, accessibility, performance and content-rights review.
