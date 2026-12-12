@@ -41,9 +41,9 @@ webOS TV is the television application runtime. LG ThinQ is a separate smart-hom
 
 **[COMPLETE]** 1. Static validation and metadata checks — 19 source assertions passed; Cloudflare build ran `npm test` and `npm run validate`.
 
-<badge color="success">Complete</badge> 2. LG webOS SDK packaging — official `@webos-tools/cli@3.2.6` generated and inspected `com.thelingolegacy.app.tv_0.1.0_all.ipk` (9,030 bytes; SHA-256 `5c8d8a0d0ed0eacc4618830b4ee2c50529b229b9d40e8394b2620694c5459eb7`).
+**[COMPLETE]** 2. LG webOS SDK packaging — official `@webos-tools/cli@3.2.6` generated and inspected `com.thelingolegacy.app.tv_0.1.0_all.ipk`; the exact byte count and SHA-256 are written to the generated `package-manifest.json` and the developer download page for each build.
 
-**[PREVIEW DEPLOYED]** Browser preview: https://bd006cb2.lingo-webos-tv-preview.pages.dev/ (non-production Pages deployment; no custom domain). The controlled package download page is emitted by the next preview build at `/package-download.html`.
+**[PREVIEW DEPLOYED]** Browser preview: https://bd006cb2.lingo-webos-tv-preview.pages.dev/ (non-production Pages deployment; no custom domain). The controlled package download page is emitted at `/package-download.html` and populated from the exact build artifact manifest.
 
 3. Simulator test at target resolutions and remote-control input.
 4. Real-device test on supported LG TV models/OS versions.
