@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const info = JSON.parse(readFileSync(new URL('../appinfo.json', import.meta.url), 'utf8'));
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const packager = readFileSync(new URL('./package-webos.mjs', import.meta.url), 'utf8');
 const checks = [
   ['reverse-DNS app identifier', info.id === 'com.thelingolegacy.app.tv'],
   ['web app type', info.type === 'web'],
@@ -20,6 +21,7 @@ const checks = [
   ['LINGO TV and AITV preview surfaces', html.includes('LINGO TV Live') && html.includes('AITV Community Hub') && html.includes('no live HLS stream') && html.includes('All channels remain PLANNED')],
   ['all destination links stay on canonical website', (html.match(/data-url="https:\/\/thelingolegacy\.com\//g) ?? []).length === 7],
   ['no prohibited star brand marks', !html.includes('★') && !html.includes('⭐')],
+  ['pinned official webOS CLI packager', packager.includes('@webos-tools/cli@3.2.6') && packager.includes('ares-package') && packager.includes('WEBOS_IPK_SHA256')],
 ];
 let failed = 0;
 for (const [name, ok] of checks) {
