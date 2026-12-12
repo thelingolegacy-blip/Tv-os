@@ -23,6 +23,7 @@ Requires Node.js 22+ for the repository validation script and the LG webOS TV SD
 
 ```bash
 npm test
+npm run package:tv
 ```
 
 When the LG webOS TV CLI is installed:
