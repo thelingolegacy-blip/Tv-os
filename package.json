@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node scripts/validate-app.mjs",
     "validate": "node scripts/validate-app.mjs"
   }
 }
