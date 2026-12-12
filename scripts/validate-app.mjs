@@ -10,7 +10,7 @@ const checks = [
   ['small icon declared', info.icon === 'icon.png'],
   ['large icon declared', info.largeIcon === 'largeicon.png'],
   ['Access Control Group declared', Array.isArray(info.requiredACG) && info.requiredACG.length === 0],
-  ['TV remote arrow navigation contract', html.includes('ArrowLeft') && html.includes('ArrowRight') && html.includes('ArrowUp') && html.includes('ArrowDown')],
+  ['TV remote arrow navigation contract', html.includes('ArrowLeft') && html.includes('ArrowRight') && html.includes('ArrowUp') && html.includes('ArrowDown') && html.includes('tiles[next].focus()')],
   ['OK/Enter activation contract', html.includes("'Enter'") && html.includes("addEventListener('click'")],
   ['Back/Escape handling', html.includes("'Escape'") && html.includes("'Backspace'")],
   ['seven portfolio gateways', (html.match(/class="tile" data-title=/g) ?? []).length >= 8],
