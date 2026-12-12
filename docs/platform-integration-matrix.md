@@ -1,0 +1,49 @@
+# LINGO platform integration matrix
+
+**Status:** Architecture boundary record · 2026-12-12  
+**Authority:** LINGO EVOLVE; Core V2 architecture and existing release governance remain authoritative.
+
+## Platform tracks
+
+| Surface | Implementation target | Current repository | Delivery form | Current status |
+|---|---|---|---|---|
+| Web | Next.js App Router + React + TypeScript; OpenNext on Cloudflare Workers | `thelingolegacy-blip/TheLingoLegacy-Web` | Responsive web experience and isolated Worker preview | Existing app; unified front-door PR #75 is draft; production hold remains |
+| iOS | Flutter shared application layer with native iOS packaging | Existing canonical mobile repository must be identified before creating or duplicating one | Xcode archive, signing, TestFlight, App Store review | Architecture direction; no app binary or store submission verified |
+| Android | Flutter shared application layer with native Android packaging | Existing canonical mobile repository must be identified before creating or duplicating one | Android App Bundle, Play internal testing, Play review | Architecture direction; no app binary or store submission verified |
+| LG webOS TV | TV-first packaged web app; HTML/CSS/JavaScript and webOS TV SDK | `thelingolegacy-blip/Tv-os` | `.ipk` package; simulator and developer-mode device QA; LG Seller Lounge review | v0.1.0 remote-first shell implemented in this branch; not packaged, device-tested or published |
+| LG ThinQ | Separate LG Smart Solution API integration | Backend integration repository/adapter not yet designated | LG-authorized API integration; simulator and partner review | Not implemented; no credentials or device access |
+
+## Shared application principles
+
+- LINGO ID remains the single portfolio identity authority when its runtime contract is accepted; platform clients do not mint roles or entitlements.
+- Use server-authoritative APIs for membership, commerce, progress, game state, and any value-bearing operation.
+- Keep product experiences distinct; shared identity, telemetry and learning contracts do not homogenize UX.
+- Client-side state is a display projection, never authoritative for wallet balances, permissions, game outcomes or purchases.
+- All platform builds are versioned and tied to an exact source commit and reproducible build evidence.
+- Store release credentials, signing material, API keys and device tokens outside source control.
+- Each platform needs its own privacy, accessibility, security, performance, age/content and store-review acceptance.
+
+## LG webOS TV delivery
+
+The TV shell in this repository is a packaged web app with a directional-remote navigation model. It deliberately does not depend on the production website being available to render its home screen. Destination links are handoffs to the canonical website and require route availability before release.
+
+LG's current webOS documentation requires an `appinfo.json` with app ID, title, type, main page, icon and version. The app ID uses reverse-DNS syntax and cannot be changed after publication. The project therefore uses the proposed unpublished ID `com.thelingolegacy.app.tv`. LG's Access Control Group (ACG) transition requires a `requiredACG` field; the app declares an empty array because this prototype does not call Luna APIs. Re-check current SDK and Seller Lounge requirements before packaging/submission.
+
+## LG ThinQ boundary
+
+webOS TV is the television application runtime. LG ThinQ is a separate smart-home API platform for devices registered to an LG account. A ThinQ connection is not required for TV navigation or media discovery. Do not place personal access tokens in a public client or use personal-user API credentials for a commercial multi-customer service. A commercial integration must use the appropriate LG business/partner authorization, documented consent and approved API scope. No ThinQ API call is implemented in this repository.
+
+## Acceptance gates
+
+1. Static validation and metadata checks.
+2. LG webOS SDK packaging using the supported CLI version.
+3. Simulator test at target resolutions and remote-control input.
+4. Real-device test on supported LG TV models/OS versions.
+5. Security, privacy, accessibility, performance and content-rights review.
+6. Verify every outbound route and preview/live status.
+7. Independent acceptance and separate release authorization.
+8. LG Seller Lounge approval before public distribution.
+
+## Explicit exclusions
+
+This branch does not create or alter DNS records, Cloudflare routes, Workers, production website content, mobile signing, App Store or Play Store listings, LG Seller Lounge submissions, LG ThinQ credentials, smart-appliance control, payments, account creation or live wallet functionality.
