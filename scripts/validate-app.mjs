@@ -13,7 +13,7 @@ const checks = [
   ['TV remote arrow navigation contract', html.includes('ArrowLeft') && html.includes('ArrowRight') && html.includes('ArrowUp') && html.includes('ArrowDown') && html.includes('tiles[next].focus()') && html.includes('column < 3') && html.includes('column > 0')],
   ['OK/Enter activation contract', html.includes("'Enter'") && html.includes("addEventListener('click'")],
   ['Back/Escape handling', html.includes("'Escape'") && html.includes("'Backspace'")],
-  ['seven portfolio gateways', (html.match(/class="tile" data-title=/g) ?? []).length === 12],
+  ['12 TV, community, portfolio and information tiles', (html.match(/class="tile" data-title=/g) ?? []).length === 12],
   ['no real-money game language', html.includes('No wagering or cashout')],
   ['preview disclosure', html.includes('NON-PRODUCTION TV PREVIEW')],
   ['no ThinQ controls in TV app', !html.includes('thinq-token') && !html.includes('data-thinq-action')],
