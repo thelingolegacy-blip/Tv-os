@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { copyFile, mkdir, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const root = process.cwd();
 const sourceDir = join(root, '.webos-package-src');
@@ -15,9 +15,13 @@ await rm(outputDir, { recursive: true, force: true });
 await mkdir(sourceDir, { recursive: true });
 await mkdir(outputDir, { recursive: true });
 
+const stableTimestamp = new Date('2026-01-01T00:00:00.000Z');
 for (const file of appFiles) {
-  await copyFile(join(root, file), join(sourceDir, file));
+  const destination = join(sourceDir, file);
+  await copyFile(join(root, file), destination);
+  await utimes(destination, stableTimestamp, stableTimestamp);
 }
+await utimes(sourceDir, stableTimestamp, stableTimestamp);
 
 execFileSync(npx, [
   '--yes',
@@ -53,7 +57,21 @@ const digest = createHash('sha256').update(artifact).digest('hex');
 for (const file of appFiles) {
   await copyFile(join(root, file), join(outputDir, file));
 }
-await copyFile(join(root, 'package-download.html'), join(outputDir, 'package-download.html'));
+const downloadTemplate = await readFile(join(root, 'package-download.html'), 'utf8');
+const downloadPage = downloadTemplate
+  .replaceAll('{{PACKAGE_FILENAME}}', artifacts[0])
+  .replaceAll('{{PACKAGE_SIZE}}', artifact.length.toLocaleString('en-US'))
+  .replaceAll('{{PACKAGE_SHA256}}', digest);
+await writeFile(join(outputDir, 'package-download.html'), downloadPage, 'utf8');
+const manifest = {
+  app_id: 'com.thelingolegacy.app.tv',
+  version: '0.1.0',
+  file: artifacts[0],
+  bytes: artifact.length,
+  sha256: digest,
+  distribution: 'DEVELOPER_PREVIEW_ONLY',
+};
+await writeFile(join(outputDir, 'package-manifest.json'), `${JSON.stringify(manifest, null, 2)}\\n`, 'utf8');
 
 console.log('WEBOS_PACKAGE_STATUS=BUILT');
 console.log(`WEBOS_CLI_PACKAGE=${cliPackage}`);
