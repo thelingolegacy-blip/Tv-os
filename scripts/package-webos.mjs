@@ -71,7 +71,7 @@ const manifest = {
   sha256: digest,
   distribution: 'DEVELOPER_PREVIEW_ONLY',
 };
-await writeFile(join(outputDir, 'package-manifest.json'), `${JSON.stringify(manifest, null, 2)}\\n`, 'utf8');
+await writeFile(join(outputDir, 'package-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
 console.log('WEBOS_PACKAGE_STATUS=BUILT');
 console.log(`WEBOS_CLI_PACKAGE=${cliPackage}`);
