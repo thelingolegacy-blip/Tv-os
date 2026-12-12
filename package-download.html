@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>LINGO LEGACY TV — Developer Preview Package</title>
+  <style>
+    :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#09090c;color:#f4f0e8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 82% 20%,#c41e3a44,transparent 34%),linear-gradient(135deg,#09090c,#171015 58%,#09090c)}
+    main{width:min(760px,100%);border:1px solid #d8b96f66;border-radius:18px;background:#0e0d11;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0009}
+    .eyebrow{color:#d8b96f;font-size:11px;font-weight:800;letter-spacing:.2em}
+    h1{font-size:clamp(34px,7vw,64px);line-height:.92;letter-spacing:-.06em;margin:18px 0}
+    h1 span{color:#c41e3a}
+    p{color:#c9c1b8;line-height:1.65}
+    dl{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:20px 0;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22}
+    dt{color:#d8b96f;font-size:11px;font-weight:800;letter-spacing:.12em}
+    dd{margin:0;overflow-wrap:anywhere;font-size:13px}
+    .download{display:inline-flex;margin:24px 0 10px;padding:16px 22px;background:#c41e3a;color:white;text-decoration:none;font-weight:900;letter-spacing:.1em;border-radius:8px}
+    .download:focus-visible,.back:focus-visible{outline:3px solid #f7c84b;outline-offset:4px}
+    .warning{border-left:3px solid #c41e3a;padding:12px 16px;background:#c41e3a12}
+    .back{color:#d8b96f;font-size:12px;font-weight:800;letter-spacing:.1em}
+    @media(max-width:520px){dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">THE LINGO LEGACY · LG webOS TV</p>
+    <h1>TV DEVELOPER<br><span>PREVIEW.</span></h1>
+    <p>Build artifact for controlled developer testing. This is not a public release or an LG Seller Lounge listing.</p>
+    <dl>
+      <dt>APP ID</dt><dd>com.thelingolegacy.app.tv</dd>
+      <dt>VERSION</dt><dd>0.1.0</dd>
+      <dt>PACKAGE</dt><dd>{{PACKAGE_FILENAME}}</dd>
+      <dt>SIZE</dt><dd>{{PACKAGE_SIZE}} bytes</dd>
+      <dt>SHA-256</dt><dd>{{PACKAGE_SHA256}}</dd>
+    </dl>
+    <a class="download" href="/{{PACKAGE_FILENAME}}" download>DOWNLOAD WEBOS IPK</a>
+    <div class="warning">
+      <strong>Developer preview only.</strong>
+      <p>Install only in a controlled webOS Simulator or developer-mode test environment. Physical-device compatibility, Magic Remote behavior, security review and LG Seller Lounge acceptance are still pending. No live HLS stream, creator uploads, payments or LG ThinQ controls are enabled.</p>
+    </div>
+    <p><a class="back" href="/">← RETURN TO TV PREVIEW</a></p>
+  </main>
+</body>
+</html>
