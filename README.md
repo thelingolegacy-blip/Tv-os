@@ -10,6 +10,7 @@ This repository contains the first packaged LG webOS TV application shell. It is
 ## Current scope
 
 - Remote-first navigation using arrow keys, Enter/OK, and Back/Escape.
+- LINGO TV + AITV Community Hub preview cards with planned-channel and approval-gate disclosures.
 - Seven portfolio gateway cards with product-specific descriptions.
 - Responsive 1080p/4K-friendly layout.
 - No sign-in, account collection, wallet, payments, wagering, or appliance controls.
