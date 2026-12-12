@@ -53,6 +53,7 @@ const digest = createHash('sha256').update(artifact).digest('hex');
 for (const file of appFiles) {
   await copyFile(join(root, file), join(outputDir, file));
 }
+await copyFile(join(root, 'package-download.html'), join(outputDir, 'package-download.html'));
 
 console.log('WEBOS_PACKAGE_STATUS=BUILT');
 console.log(`WEBOS_CLI_PACKAGE=${cliPackage}`);
