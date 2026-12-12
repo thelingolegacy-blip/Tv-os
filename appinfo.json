@@ -8,5 +8,6 @@
   "icon": "icon.png",
   "largeIcon": "largeicon.png",
   "appDescription": "One Legacy. Many Worlds.",
-  "requiredACG": []
+  "requiredACG": [],
+  "resolution": "1920x1080"
 }
