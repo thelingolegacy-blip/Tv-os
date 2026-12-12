@@ -8,8 +8,8 @@
 | Surface | Implementation target | Current repository | Delivery form | Current status |
 |---|---|---|---|---|
 | Web | Next.js App Router + React + TypeScript; OpenNext on Cloudflare Workers | `thelingolegacy-blip/TheLingoLegacy-Web` | Responsive web experience and isolated Worker preview | Existing app; unified front-door PR #75 is draft; production hold remains |
-| iOS | Flutter shared application layer with native iOS packaging | Existing canonical mobile repository must be identified before creating or duplicating one | Xcode archive, signing, TestFlight, App Store review | Architecture direction; no app binary or store submission verified |
-| Android | Flutter shared application layer with native Android packaging | Existing canonical mobile repository must be identified before creating or duplicating one | Android App Bundle, Play internal testing, Play review | Architecture direction; no app binary or store submission verified |
+| iOS | Existing Flutter app in the Core monorepo; native iOS project must be generated and verified | `thelingolegacy-blip/TheLingoLegacy` (`pubspec.yaml`, `lib/`) | Xcode project, unsigned build/archive, then separately approved signing and TestFlight/App Store | Flutter UI source exists; `ios/Runner.xcodeproj/project.pbxproj.stub` is only a placeholder; no real Xcode project, `Info.plist`, IPA or archive verified |
+| Android | Existing Flutter app in the Core monorepo with Kotlin Gradle scaffold | `thelingolegacy-blip/TheLingoLegacy` (`pubspec.yaml`, `lib/`, `android/`) | Debug APK validation, then unsigned/release bundle after signing and Play policy review | Source scaffold present; `minSdk 21`, `compileSdk/targetSdk 36` observed on current main; no APK/AAB or device test verified; PR #614 remains a separate draft recovery candidate |
 | LG webOS TV | TV-first packaged web app; HTML/CSS/JavaScript and webOS TV SDK | `thelingolegacy-blip/Tv-os` | `.ipk` package; simulator and developer-mode device QA; LG Seller Lounge review | v0.1.0 remote-first shell implemented in this branch; not packaged, device-tested or published |
 | LG ThinQ | Separate LG Smart Solution API integration | Backend integration repository/adapter not yet designated | LG-authorized API integration; simulator and partner review | Not implemented; no credentials or device access |
 
@@ -25,7 +25,7 @@
 
 ## LG webOS TV delivery
 
-The TV shell in this repository is a packaged web app with a directional-remote navigation model. It deliberately does not depend on the production website being available to render its home screen. Destination links are handoffs to the canonical website and require route availability before release.
+The shared Flutter application already exists in `thelingolegacy-blip/TheLingoLegacy`; its native iOS project is incomplete and Android scaffold is not yet build-verified. Do not create a second Flutter application or assume PR #613/#614 are accepted; the two drafts overlap and require the documented reconciliation before merge. Firebase remains staging-only/offline-preview until a real, approved staging app configuration and backend acceptance exist.\n\nThe TV shell in this repository is a packaged web app with a directional-remote navigation model. It deliberately does not depend on the production website being available to render its home screen. Destination links are handoffs to the canonical website and require route availability before release.
 
 LG's current webOS documentation requires an `appinfo.json` with app ID, title, type, main page, icon and version. The app ID uses reverse-DNS syntax and cannot be changed after publication. The project therefore uses the proposed unpublished ID `com.thelingolegacy.app.tv`. LG's Access Control Group (ACG) transition requires a `requiredACG` field; the app declares an empty array because this prototype does not call Luna APIs. Re-check current SDK and Seller Lounge requirements before packaging/submission.
 
