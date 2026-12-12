@@ -16,7 +16,7 @@ const checks = [
   ['seven portfolio gateways', (html.match(/class="tile" data-title=/g) ?? []).length >= 8],
   ['no real-money game language', html.includes('No wagering or cashout')],
   ['preview disclosure', html.includes('NON-PRODUCTION TV PREVIEW')],
-  ['no ThinQ controls in TV app', !html.includes('thinq-token') && !html.includes('ThinQ device control')],
+  ['no ThinQ controls in TV app', !html.includes('thinq-token') && !html.includes('data-thinq-action')],
 ];
 let failed = 0;
 for (const [name, ok] of checks) {
