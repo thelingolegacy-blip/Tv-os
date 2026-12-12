@@ -49,6 +49,10 @@ Do not submit to LG Seller Lounge until app metadata, icons, ACG requirements, p
 
 See [platform integration matrix](docs/platform-integration-matrix.md).
 
-## Browser preview\n\nThe dedicated Cloudflare Pages preview project runs `npm test`, `npm run validate`, then `npm run package:tv`. The resulting `dist/` contains the static TV interface, generated `.ipk`, a download page populated from the actual package size/checksum, and `package-manifest.json`. The preview is hosted only on its `pages.dev` URL; no custom domain or production deployment is configured.\n\n## Release safety
+## Browser preview
+
+The dedicated Cloudflare Pages preview project runs `npm test`, `npm run validate`, then `npm run package:tv`. The resulting `dist/` contains the static TV interface, generated `.ipk`, a download page populated from the actual package size/checksum, and `package-manifest.json`. The preview is hosted only on its `pages.dev` URL; no custom domain or production deployment is configured.
+
+## Release safety
 
 This repository is an isolated development target. No production DNS, website origin, Cloudflare Worker, live route, LG account, ThinQ credential, App Store, Google Play, LG Seller Lounge submission, or production service has been changed or activated. The app is not published and is not a release candidate. Production remains subject to THE LINGO LEGACY protected release gates.
