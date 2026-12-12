@@ -25,6 +25,8 @@
 
 ## LG webOS TV delivery
 
+**Website route source check (2026-12-12):** all seven outbound paths used by the TV home screen were found as App Router page files on both the website `main` branch and the unified-front-door PR #75 branch: `/worlds/loyalty-lane`, `/worlds/thats-my-lingo`, `/games`, `/lingoreads`, `/media`, `/worlds`, and `/ecosystem`. This is source-path verification only; it does not establish that the live domain currently serves those routes or that PR #75 has been merged.
+
 The shared Flutter application already exists in `thelingolegacy-blip/TheLingoLegacy`; its native iOS project is incomplete and Android scaffold is not yet build-verified. Do not create a second Flutter application or assume PR #613/#614 are accepted; the two drafts overlap and require the documented reconciliation before merge. Firebase remains staging-only/offline-preview until a real, approved staging app configuration and backend acceptance exist.\n\nThe TV shell in this repository is a packaged web app with a directional-remote navigation model. It deliberately does not depend on the production website being available to render its home screen. Destination links are handoffs to the canonical website and require route availability before release.
 
 LG's current webOS documentation requires an `appinfo.json` with app ID, title, type, main page, icon and version. The app ID uses reverse-DNS syntax and cannot be changed after publication. The project therefore uses the proposed unpublished ID `com.thelingolegacy.app.tv`. LG's Access Control Group (ACG) transition requires a `requiredACG` field; the app declares an empty array because this prototype does not call Luna APIs. Re-check current SDK and Seller Lounge requirements before packaging/submission.
