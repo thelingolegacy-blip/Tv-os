@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node scripts/validate-app.mjs",
-    "validate": "node scripts/validate-app.mjs"
+    "validate": "node scripts/validate-app.mjs",
+    "package:tv": "node scripts/package-webos.mjs"
   }
 }
