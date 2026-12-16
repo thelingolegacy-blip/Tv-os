@@ -1,0 +1,23 @@
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#09090d;color:#fff;--crimson:#c41e3a;--gold:#e5b85c}
+*{box-sizing:border-box}
+body{margin:0;min-width:960px;min-height:100vh;background:radial-gradient(ellipse at 78% 12%,#35111b 0,transparent 38%),linear-gradient(135deg,#09090d 0%,#15121a 55%,#09090d 100%)}
+.shell{min-height:100vh;padding:4.2vh 6vw 3vh;display:flex;flex-direction:column}
+.topbar,.footer{display:flex;align-items:center;justify-content:space-between}
+.wordmark{color:#fff;text-decoration:none;font-size:1.55rem;font-weight:900;letter-spacing:.12em}
+.wordmark span{color:var(--gold);margin-left:.35em}
+.eyebrow,.tile-kicker{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.24em}
+.hero{margin:7vh 0 5vh;max-width:850px}
+h1{margin:.4rem 0 1rem;font-size:clamp(4rem,7vw,7.4rem);line-height:.96;letter-spacing:-.055em}
+h1 span{color:#f05a72}
+.intro{color:#d6d1d5;font-size:1.45rem;line-height:1.5}
+.status{min-height:1.5em;color:#e7c987;font-size:1rem}
+.destinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:auto}
+.tile{min-height:190px;padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.6rem;border:2px solid #4a3b40;border-radius:18px;background:linear-gradient(145deg,#26212a,#131116);color:#fff;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.tile strong{font-size:1.65rem}
+.tile>span:last-child{color:#c9c1c6;font-size:1rem}
+.tile-featured{background:linear-gradient(145deg,#7d172d,#24121d);border-color:#9e3046}
+.tile:focus,.tile:focus-visible{outline:4px solid var(--gold);outline-offset:5px;border-color:var(--gold);transform:translateY(-5px) scale(1.025)}
+.footer{margin-top:4vh;color:#a79da4;font-size:.75rem;font-weight:700;letter-spacing:.16em}
+.footer-note{color:#746b72}
+@media(max-width:1100px){.destinations{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:145px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
