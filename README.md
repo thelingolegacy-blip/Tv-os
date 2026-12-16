@@ -6,9 +6,9 @@ A TV-first web application foundation for the LINGO Legacy experience.
 
 - LG webOS web-app manifest (appinfo.json).
 - Remote-friendly home-screen shell with focus states and Back-key handling.
-- Root Node manifest and deterministic static build (npm run build).
-- Source and manifest checks (npm run check).
-- GitHub Actions validation workflow that uploads a static preview artifact.
+- Root Node manifest and deterministic static preview build.
+- Source and manifest checks.
+- GitHub Actions validation workflow that uploads a preview artifact.
 
 The destination tiles are presentation placeholders. They do not claim that LINGOworld, LINGOarcade, LINGOlibrary, or LINGOmedia services are connected.
 
@@ -17,15 +17,16 @@ The destination tiles are presentation placeholders. They do not claim that LING
 Requires Node.js 20 or later.
 
 ~~~sh
-npm run check
+npm test
+npm run validate
 npm run build
 ~~~
 
-The static preview output is written to dist/. This is suitable for a static preview host configured with build command npm run build and output directory dist.
+The static preview output is written to dist/. The Cloudflare Pages project currently expects the npm test, npm run validate, and npm run package:tv script names. The package:tv target creates the same static preview artifact; it does not create an LG installable package.
 
 ## LG webOS packaging
 
-The manifest and source are structured as a webOS web application. To create an installable TV package, install the LG webOS TV CLI on a controlled workstation and run:
+To create an installable TV package, install the LG webOS TV CLI on a controlled workstation and run:
 
 ~~~sh
 npm run package:webos
