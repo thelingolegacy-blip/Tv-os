@@ -1,0 +1,8 @@
+{
+  "name": "lingo-legacy-tv-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LINGO Legacy webOS TV application foundation",
+  "scripts": {"check":"node scripts/check.mjs","build":"node scripts/build.mjs","package:webos":"ares-package dist"},
+  "engines": {"node":">=20"}
+}
