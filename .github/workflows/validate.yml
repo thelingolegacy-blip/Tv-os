@@ -1,0 +1,27 @@
+name: TV app validation
+on:
+  pull_request:
+  push:
+    branches: [main, "feat/**"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate app manifest and source
+        run: npm run check
+      - name: Build static preview artifact
+        run: npm run build
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingo-legacy-tv-preview
+          path: dist/
+          if-no-files-found: error

@@ -7,5 +7,19 @@
     "test": "node scripts/validate-app.mjs",
     "validate": "node scripts/validate-app.mjs",
     "package:tv": "node scripts/package-webos.mjs"
+  "name": "lingo-legacy-tv-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LINGO Legacy webOS TV application foundation",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "npm run check",
+    "validate": "npm run check",
+    "build": "node scripts/build.mjs",
+    "package:tv": "node scripts/package-tv-preview.mjs",
+    "package:webos": "ares-package dist"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
