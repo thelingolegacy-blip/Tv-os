@@ -1,4 +1,15 @@
 {
+  "id": "com.thelingolegacy.app.tv",
+  "version": "0.1.0",
+  "vendor": "THE LINGO LEGACY",
+  "type": "web",
+  "main": "index.html",
+  "title": "THE LINGO LEGACY",
+  "icon": "icon.png",
+  "largeIcon": "largeicon.png",
+  "appDescription": "One Legacy. Many Worlds.",
+  "requiredACG": [],
+  "resolution": "1920x1080"
   "id":"com.thelingolegacy.tvhub",
   "version":"0.1.0",
   "vendor":"THE LINGO LEGACY",
